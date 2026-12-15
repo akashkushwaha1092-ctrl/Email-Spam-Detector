@@ -13,7 +13,8 @@ from sklearn.metrics import accuracy_score, classification_report
 # Configuration
 # --------------------------------------------------
 
-DATASET_FILE = "emails_dataset.csv"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATASET_FILE = os.path.join(BASE_DIR, "emails_dataset.csv")
 # --------------------------------------------------
 # Load Dataset
 # --------------------------------------------------

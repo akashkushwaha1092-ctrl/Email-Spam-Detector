@@ -53,6 +53,12 @@ Install the required Python packages:
 pip install streamlit pandas scikit-learn
 ```
 
+For the dependencies pinned for deployment:
+
+```bash
+pip install -r requirements.txt
+```
+
 ---
 
 ## 🚀 How to Run
@@ -71,6 +77,18 @@ Once started, open your browser at `http://localhost:8501`.
 2. **Train Model**: Click **"🚀 Train Spam Detection Model"** to fit the classifier on the dataset.
 3. **Check Email**: Enter or paste any email text and click **"🔍 Detect Spam"**.
 4. **Provide Feedback**: If a prediction was inaccurate, choose the correct label and click **"Submit Feedback"**, then retrain the model.
+
+---
+
+## ☁️ Deploy on Streamlit Community Cloud
+
+1. Push this repository to GitHub.
+2. Open [Streamlit Community Cloud](https://share.streamlit.io/) and sign in with GitHub.
+3. Select **Create app**, then choose this repository and the `main` branch.
+4. Set **Main file path** to `app.py`.
+5. Click **Deploy**.
+
+The repository includes `requirements.txt` for the Python dependencies, `runtime.txt` for the Python runtime, and `.streamlit/config.toml` for production-ready server settings.
 
 ---
 
