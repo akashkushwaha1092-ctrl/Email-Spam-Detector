@@ -1,125 +1,111 @@
-# 📧 Email Spam Detector
+# Email Spam Detector
 
-An intelligent, machine-learning-powered Email Spam Detection system built with **Python**, **Scikit-Learn**, and **Streamlit**. 
+[![Streamlit App](https://img.shields.io/badge/Streamlit-Live%20Demo-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://email-spam-detector-akash.streamlit.app/)
+[![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-LinearSVC-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
 
-This application classifies emails and text messages into **Spam** or **Ham (Not Spam)** using Natural Language Processing (NLP) and a Support Vector Machine (`LinearSVC`). It features both an interactive web dashboard and a command-line interface (CLI), along with an active feedback loop that enables on-the-fly model retraining.
+Classify email and message text as **spam** or **not spam** using a machine-learning web app built with Python, scikit-learn, and Streamlit.
 
----
-
-## 🌟 Features
-
-- **High-Accuracy ML Pipeline**:
-  - **Feature Extraction**: TF-IDF Vectorizer with unigrams & bigrams (`ngram_range=(1, 2)`), English stop-words removal, and up to 10,000 features.
-  - **Classification**: `LinearSVC` (Linear Support Vector Classifier) for fast and robust text classification.
-- **Interactive Web App ([app.py](file:///c:/Users/ak933/Desktop/akash/Email-Spam-Detector/app.py))**:
-  - **Dataset Management**: Upload custom CSV datasets and preview dataset statistics (total emails, spam count, ham count).
-  - **Data Preprocessing**: Automatic missing value handling, type casting, deduplication, and label cleaning.
-  - **Model Training & Evaluation**: Train on demand and view accuracy metrics with an 80/20 train-test split.
-  - **Real-Time Classification**: Paste any email or message to instantly determine if it is spam or safe.
-  - **Feedback & Continuous Learning**: Submit correction feedback on predictions to update the dataset and retrain the classifier in real-time.
-- **Command-Line Interface ([cli.py](file:///c:/Users/ak933/Desktop/akash/Email-Spam-Detector/cli.py))**:
-  - Full terminal-driven workflow with detailed metrics (Accuracy, Precision, Recall, F1-Score).
-  - Interactive prompt for rapid one-off email testing and retraining feedback.
+> **[Launch the Live App](https://email-spam-detector-akash.streamlit.app/)** — No setup required.
 
 ---
 
-## 📁 Project Structure
+## Quick Navigation
 
-```text
-Email-Spam-Detector/
-├── app.py              # Streamlit web application
-├── cli.py              # Terminal-based interactive classifier
-├── emails_dataset.csv  # Dataset containing email text and labels
-└── README.md           # Project documentation
-```
+- [Features](#features)
+- [How It Works](#how-it-works)
+- [Getting Started](#getting-started)
+- [Usage Guide](#usage-guide)
+- [Dataset Format](#dataset-format)
+- [Project Structure](#project-structure)
 
 ---
 
-## ⚙️ Installation & Setup
+## Features
 
-### 1. Prerequisites
-Ensure you have **Python 3.8+** installed on your system.
+- **Flexible Data Input:** Load the included `emails_dataset.csv` or upload your own CSV dataset.
+- **Data Overview:** Automatically cleans records and displays spam vs. not-spam counts.
+- **Model Training & Evaluation:** Vectorizes text with TF-IDF (unigrams and bigrams) and trains a `LinearSVC` classifier, reporting test accuracy.
+- **Real-Time Prediction:** Classify any email or message text as spam or not spam.
+- **Feedback & Retraining:** Submit corrections on predictions and retrain the model with the updated dataset.
+- **CLI Support:** Includes `cli.py` for training and interactive predictions from the terminal.
 
-### 2. Clone the Repository
+## How It Works
+
+<details>
+<summary>Click to expand the ML pipeline</summary>
+
+1. **Text Cleaning:** Removes missing or invalid rows and prepares the `text` and `spam` columns.
+2. **Feature Extraction:** Converts raw text into TF-IDF features using single words (unigrams) and two-word phrases (bigrams).
+3. **Classification:** Trains a `LinearSVC` (Linear Support Vector Machine) model on the vectorized features.
+4. **Continuous Improvement:** User feedback on predictions can be added to the dataset to retrain the model.
+
+</details>
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.11
+- Dependencies listed in [`requirements.txt`](requirements.txt)
+
+### Run Locally
+
 ```bash
 git clone https://github.com/akashkushwaha1092-ctrl/Email-Spam-Detector.git
 cd Email-Spam-Detector
+py -m pip install -r requirements.txt
+py -m streamlit run app.py
 ```
 
-### 3. Install Dependencies
-Install the required Python packages:
+Open the local URL printed in the terminal (typically `http://localhost:8501`).
+
+<details>
+<summary>Prefer the command line? Click for CLI instructions</summary>
+
+Run the interactive terminal version:
 
 ```bash
-pip install streamlit pandas scikit-learn
+py cli.py
 ```
 
-For the dependencies pinned for deployment:
+</details>
 
-```bash
-pip install -r requirements.txt
+## Usage Guide
+
+1. Use the included dataset or upload a custom CSV file.
+2. Click **Train Spam Detection Model** (requires at least 10 valid records).
+3. Enter an email or message and click **Detect Spam**.
+4. Optionally submit feedback on the prediction and click **Retrain Model**.
+
+## Dataset Format
+
+Uploaded CSV files must include the following columns:
+
+| Column | Description | Example |
+| --- | --- | --- |
+| `text` | Email or message content | `You have won a prize!` |
+| `spam` | Class label (`1` = spam, `0` = not spam) | `1` |
+
+<details>
+<summary>View sample CSV snippet</summary>
+
+```csv
+text,spam
+"Congratulations! You have won a free gift card.",1
+"Hi team, please find the meeting notes attached.",0
 ```
 
----
+</details>
 
-## 🚀 How to Run
+## Project Structure
 
-### Option 1: Streamlit Web Dashboard (Recommended)
-
-Launch the interactive web UI:
-
-```bash
-streamlit run app.py
+```text
+├── app.py
+├── cli.py
+├── emails_dataset.csv
+├── requirements.txt
+├── runtime.txt
+└── .streamlit/
+    └── config.toml
 ```
-
-Once started, open your browser at `http://localhost:8501`.
-
-1. **Upload Dataset** *(Optional)*: Upload an updated CSV or proceed with the included [emails_dataset.csv](file:///c:/Users/ak933/Desktop/akash/Email-Spam-Detector/emails_dataset.csv).
-2. **Train Model**: Click **"🚀 Train Spam Detection Model"** to fit the classifier on the dataset.
-3. **Check Email**: Enter or paste any email text and click **"🔍 Detect Spam"**.
-4. **Provide Feedback**: If a prediction was inaccurate, choose the correct label and click **"Submit Feedback"**, then retrain the model.
-
----
-
-## ☁️ Deploy on Streamlit Community Cloud
-
-1. Push this repository to GitHub.
-2. Open [Streamlit Community Cloud](https://share.streamlit.io/) and sign in with GitHub.
-3. Select **Create app**, then choose this repository and the `main` branch.
-4. Set **Main file path** to `app.py`.
-5. Click **Deploy**.
-
-The repository includes `requirements.txt` for the Python dependencies, `runtime.txt` for the Python runtime, and `.streamlit/config.toml` for production-ready server settings.
-
----
-
-### Option 2: Command-Line Interface (CLI)
-
-Run the CLI tool directly in your terminal:
-
-```bash
-python cli.py
-```
-
-- Displays dataset statistics and cleaning logs.
-- Trains the model and prints evaluation metrics (Accuracy, Precision, Recall, F1).
-- Prompts for email input to classify in real time (`type 'exit' to quit`).
-
----
-
-## 📊 Dataset Format
-
-The dataset ([emails_dataset.csv](file:///c:/Users/ak933/Desktop/akash/Email-Spam-Detector/emails_dataset.csv)) should be a CSV file with at least the following two columns:
-
-| Column | Description | Format / Values |
-| :--- | :--- | :--- |
-| `text` | The body/content of the email or message | String |
-| `spam` | Label indicating whether the email is spam | `1` (Spam) or `0` (Not Spam / Ham) |
-
----
-
-## 🛠️ Technology Stack
-
-- **Language**: Python 3
-- **Web Framework**: [Streamlit](https://streamlit.io/)
-- **Machine Learning**: [scikit-learn](https://scikit-learn.org/) (`LinearSVC`, `TfidfVectorizer`, `Pipeline`)
-- **Data Manipulation**: [pandas](https://pandas.pydata.org/)
